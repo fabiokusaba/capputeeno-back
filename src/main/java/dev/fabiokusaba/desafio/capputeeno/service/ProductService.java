@@ -33,7 +33,7 @@ public class ProductService {
 
         ProductCategory cat = (category == null || category.isBlank() || "all".equalsIgnoreCase(category))
                 ? null
-                : ProductCategory.valueOf(category.toUpperCase());
+                : ProductCategory.fromApi(category);
 
         ProductSort sortEnum = ProductSort.fromApi(sort);
 
@@ -43,7 +43,7 @@ public class ProductService {
             case PRICE_DESC -> Sort.by(Sort.Direction.DESC, "priceInCents");
         };
 
-        Pageable pageable = PageRequest.of(safePage, safePerPage, springSort);
+        Pageable pageable = PageRequest.of(safePage - 1, safePerPage, springSort);
         Specification<Product> spec = Specification.where(nameContains(search)).and(categoryEquals(cat));
 
         Page<Product> result = productRepository.findAll(spec, pageable);
