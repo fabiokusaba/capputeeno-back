@@ -4,6 +4,6 @@ import java.util.List;
 
 public record ProductPaginationDto(
         List<ProductDto> items,
-        Long total
+        long total
 ) {
 }

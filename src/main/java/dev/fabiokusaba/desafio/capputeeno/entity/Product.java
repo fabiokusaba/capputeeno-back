@@ -33,7 +33,7 @@ public class Product {
     private ProductCategory category;
 
     @Column(nullable = false)
-    private Long priceInCents;
+    private long priceInCents;
 
     @Column(nullable = false)
     private Instant createdAt;

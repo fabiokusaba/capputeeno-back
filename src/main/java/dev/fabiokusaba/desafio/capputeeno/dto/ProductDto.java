@@ -11,5 +11,5 @@ public record ProductDto(
         String description,
         String imageUrl,
         String category,
-        Long priceInCents) {
+        long priceInCents) {
 }
