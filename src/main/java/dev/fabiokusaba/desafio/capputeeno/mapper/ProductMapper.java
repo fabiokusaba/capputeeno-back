@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProductMapper {
 
-    public static ProductDto toDto(Product product) {
+    public ProductDto toDto(Product product) {
         return ProductDto.builder()
                 .id(product.getId())
                 .name(product.getName())
@@ -19,7 +19,7 @@ public class ProductMapper {
                 .build();
     }
 
-    public static Product toEntity(ProductDto dto) {
+    public Product toEntity(ProductDto dto) {
         return Product.builder()
                 .name(dto.name())
                 .description(dto.description())
