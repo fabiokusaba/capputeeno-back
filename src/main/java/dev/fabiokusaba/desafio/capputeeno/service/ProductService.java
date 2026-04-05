@@ -1,10 +1,12 @@
 package dev.fabiokusaba.desafio.capputeeno.service;
 
+import dev.fabiokusaba.desafio.capputeeno.dto.ProductDto;
 import dev.fabiokusaba.desafio.capputeeno.dto.ProductPaginationDto;
 import dev.fabiokusaba.desafio.capputeeno.entity.Product;
 import dev.fabiokusaba.desafio.capputeeno.entity.ProductCategory;
 import dev.fabiokusaba.desafio.capputeeno.mapper.ProductMapper;
 import dev.fabiokusaba.desafio.capputeeno.repository.ProductRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -12,6 +14,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 import static dev.fabiokusaba.desafio.capputeeno.service.ProductSpecs.categoryEquals;
 import static dev.fabiokusaba.desafio.capputeeno.service.ProductSpecs.nameContains;
@@ -48,5 +52,11 @@ public class ProductService {
                 result.getContent().stream().map(productMapper::toDto).toList(),
                 result.getTotalElements()
         );
+    }
+
+    public ProductDto getById(UUID id) {
+        Product product = productRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Product not found"));
+
+        return productMapper.toDto(product);
     }
 }
